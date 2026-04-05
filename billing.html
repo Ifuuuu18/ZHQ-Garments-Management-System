@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #cfdef3;
+        }
+
+        /* FORM */
+        .container {
+            max-width: 500px;
+            width: 90%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c3e50;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .row {
+            background: #f4f7fb;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+
+        /* HISTORY FULL WIDTH */
+        .history-container {
+            width: 100%;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .history-container h2 {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 BILLING FORM -->
+<div class="container">
+
+    <h2>Customer Billing</h2>
+
+    <input type="text" id="name" placeholder="Customer Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+
+    <div id="lotContainer"></div>
+
+    <button onclick="addRow()">+ Add More Lot</button>
+    <button onclick="generateBill()">Generate Bill</button>
+
+    <div class="result" id="billResult"></div>
+
+</div>
+
+<!-- 🔥 HISTORY -->
+<div class="history-container">
+
+    <h2>Billing History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Lot</th>
+                <th>Design</th>
+                <th>Size</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+// 🔥 Dummy stock (backend se replace hoga)
+let stock = JSON.parse(localStorage.getItem("stockData")) || [
+    { lot: "L1", design: "Diamond", size: "M", shirts: 100 },
+    { lot: "L2", design: "Plain", size: "L", shirts: 80 }
+];
+
+// 🔥 Add row (FIXED - no data clear)
+function addRow() {
+
+    let container = document.getElementById("lotContainer");
+
+    let div = document.createElement("div");
+    div.className = "row";
+
+    div.innerHTML = `
+        <select class="lot">
+            ${stock.map((item, i) => 
+                `<option value="${i}">
+                    ${item.lot} (${item.design}) - Stock: ${item.shirts}
+                </option>`
+            ).join("")}
+        </select>
+
+        <input type="number" class="qty" placeholder="Quantity">
+        <input type="number" class="rate" placeholder="Rate">
+    `;
+
+    container.appendChild(div);
+}
+
+// First row
+addRow();
+
+// 🔥 Generate Bill
+function generateBill() {
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    let lots = document.querySelectorAll(".lot");
+    let qtys = document.querySelectorAll(".qty");
+    let rates = document.querySelectorAll(".rate");
+
+    let total = 0;
+
+    lots.forEach((lot, i) => {
+
+        let item = stock[lot.value];
+        let qty = parseInt(qtys[i].value);
+        let rate = parseFloat(rates[i].value);
+
+        if (!qty || !rate) return;
+
+        if (qty > item.shirts) {
+            alert("Not enough stock!");
+            return;
+        }
+
+        item.shirts -= qty;
+
+        let amount = qty * rate;
+        total += amount;
+
+        addHistory(name, phone, item, qty, amount);
+    });
+
+    localStorage.setItem("stockData", JSON.stringify(stock));
+
+    document.getElementById("billResult").innerHTML =
+        `Total Bill: ₹${total}`;
+}
+
+// 🔥 Save history
+function addHistory(name, phone, item, qty, amount) {
+
+    let table = document.getElementById("historyTable");
+
+    let date = new Date().toLocaleString();
+
+    table.innerHTML += `
+        <tr>
+            <td>${date}</td>
+            <td>${name}</td>
+            <td>${phone}</td>
+            <td>${item.lot}</td>
+            <td>${item.design}</td>
+            <td>${item.size}</td>
+            <td>${qty}</td>
+            <td>₹${amount}</td>
+        </tr>
+    `;
+}
+
+</script>
+
+</body>
+</html>

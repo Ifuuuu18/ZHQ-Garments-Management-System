@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #cfdef3;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: block; /* 🔥 FIXED */
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            font-weight: 500;
+            background-color: #2c3e50;
+            padding: 4px 0;
+            margin: 0;
+            width: 100%;
+            font-size: 18px;
+
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 🔥 improved */
+            gap: 15px;
+        }
+
+        .box {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+            color: #4facfe;
+        }
+
+        .box h3 {
+            margin: 0;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .box1 { border-left: 5px solid #ff6b6b; }
+        .box2 { border-left: 5px solid #6bcB77; }
+        .box3 { border-left: 5px solid #4d96ff; }
+        .box4 { border-left: 5px solid #f7b801; }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 15px;
+            }
+
+            .box {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 DASHBOARD -->
+ <h2>Dashboard</h2>
+<div class="dashboard">    
+
+    <div class="container">
+        <div class="grid">
+
+            <div class="box box1" onclick="openExpense()">
+                <div class="icon"><i class="fas fa-calculator"></i></div>
+                <h3>Per Piece Expense</h3>
+            </div>
+
+            <div class="box box2" onclick="openManufacturing()">
+                <div class="icon"><i class="fas fa-industry"></i></div>
+                <h3>Manufacturing Process</h3>
+            </div>
+
+            <div class="box box3" onclick="openStock()">
+                <div class="icon"><i class="fas fa-box"></i></div>
+                <h3>Stocks</h3>
+            </div>
+
+            <div class="box box4" onclick="openBilling()">
+                <div class="icon"><i class="fas fa-file-invoice"></i></div>
+                <h3>Customer Billing</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function openExpense() {
+    window.location.href = "expense.html";
+}
+
+function openManufacturing() {
+    window.location.href = "manufacturing.html";
+}
+
+function openStock() {
+    window.location.href = "stock.html";
+}
+
+function openBilling() {
+    window.location.href = "billing.html";
+}
+</script>
+
+</body>
+</html>

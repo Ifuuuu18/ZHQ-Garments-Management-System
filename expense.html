@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Per Piece Expense</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .calc { background: #4CAF50; }
+        .save { background: #2c3e50; }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+
+        .meter-live {
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .table-container {
+            width: 100%;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .highlight {
+            background: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Per Piece Expense</h2>
+
+    <input type="text" id="lot" placeholder="Lot Number">
+    <input type="text" id="pattern" placeholder="Pattern Name">
+    <input type="text" id="size" placeholder="Size (M, L, XL)">
+
+    <input type="text" id="meters" placeholder="Meters (50,60,55)">
+    <div class="meter-live">Total Meter: <span id="totalMeter">0</span></div>
+
+    <input type="number" id="price" placeholder="Price per Meter">
+    <input type="number" id="perShirt" placeholder="Meter per Shirt">
+    <input type="number" id="stitch" placeholder="Stitch Cost">
+    <input type="number" id="other" placeholder="Other Expenses">
+
+    <button class="calc" onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <button class="save" onclick="saveLot()">Save Lot</button>
+</div>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Date</th> <!-- NEW FIRST COLUMN -->
+            <th>Lot</th>
+            <th>Pattern</th>
+            <th>Size</th>
+            <th>Meter</th>
+            <th>Shirts</th>
+            <th>Cost/PC</th>
+            <th>Total Cost</th>
+        </tr>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script>
+let totalMeter = 0;
+let totalCost = 0;
+
+/* LIVE TOTAL METER */
+document.getElementById("meters").addEventListener("input", function() {
+    let meters = this.value.split(",");
+    totalMeter = 0;
+
+    meters.forEach(m => totalMeter += Number(m));
+
+    document.getElementById("totalMeter").innerText = totalMeter;
+});
+
+function calculate() {
+    let price = Number(document.getElementById("price").value);
+    let perShirt = Number(document.getElementById("perShirt").value);
+    let stitch = Number(document.getElementById("stitch").value);
+    let other = Number(document.getElementById("other").value);
+
+    let shirts = totalMeter / perShirt;
+    totalCost = (totalMeter * price) + stitch + other;
+    let costPerPc = totalCost / shirts;
+
+    document.getElementById("result").innerText =
+        "Total Meter: " + totalMeter +
+        " | Shirts: " + shirts.toFixed(1) +
+        " | Cost/PC: " + costPerPc.toFixed(1) +
+        " | Total Cost: "+totalCost.toFixed(1);
+}
+
+function saveLot() {
+    let lot = document.getElementById("lot").value;
+    let pattern = document.getElementById("pattern").value;
+    let size = document.getElementById("size").value;
+    let perShirt = Number(document.getElementById("perShirt").value);
+
+    let shirts = totalMeter / perShirt;
+    let costPerPc = totalCost / shirts;
+
+    // AUTO DATE
+    let today = new Date();
+    let date = today.toLocaleDateString("en-GB"); // DD/MM/YYYY
+
+    let row = `
+        <tr>
+            <td>${date}</td>
+            <td>${lot}</td>
+            <td>${pattern}</td>
+            <td>${size}</td>
+            <td>${totalMeter}</td>
+            <td>${shirts.toFixed(1)}</td>
+            <td>₹${costPerPc.toFixed(1)}</td>
+            <td class="highlight">₹${totalCost.toFixed(1)}</td>
+        </tr>
+    `;
+
+    document.getElementById("data").innerHTML += row;
+}
+
+/* ENTER → NEXT INPUT */
+let inputs = document.querySelectorAll("input");
+
+inputs.forEach((input, index) => {
+    input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            if (inputs[index + 1]) {
+                inputs[index + 1].focus();
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

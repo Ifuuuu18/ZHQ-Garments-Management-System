@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #cfdef3;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button onclick="goBack()">⬅ Back</button>
+
+    <h2>Stock</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Lot</th>
+                <th>Design</th>
+                <th>Size</th>
+                <th>Shirts</th>
+            </tr>
+        </thead>
+        <tbody id="stockTable"></tbody>
+    </table>
+
+    <div id="emptyMsg" class="empty"></div>
+
+</div>
+
+<script>
+
+// 🔥 LocalStorage se data uthao
+let stock = JSON.parse(localStorage.getItem("stockData")) || [];
+
+function displayStock() {
+
+    let table = document.getElementById("stockTable");
+    let emptyMsg = document.getElementById("emptyMsg");
+
+    table.innerHTML = "";
+
+    if (stock.length === 0) {
+        emptyMsg.innerText = "No Stock Available";
+        return;
+    }
+
+    emptyMsg.innerText = "";
+
+    stock.forEach(item => {
+        table.innerHTML += `
+            <tr>
+                <td>${item.lot}</td>
+                <td>${item.design}</td>
+                <td>${item.size}</td>
+                <td>${item.shirts}</td>
+            </tr>
+        `;
+    });
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+
+displayStock();
+
+</script>
+
+</body>
+</html>

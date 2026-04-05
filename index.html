@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZHQ Management System</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #cfdef3;
+        }
+
+        /* 🔥 NEW LANDING PAGE */
+        .landing {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 80px;
+
+            background: url(irfa.png)no-repeat center;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* Overlay */
+        .landing::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .content {
+            position: relative;
+            max-width: 700px;
+        }
+
+        .content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            color: #f7e26b;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .content p {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            background: #f7e26b;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+    
+        /* Mobile */
+        @media (max-width: 600px) {
+            .landing {
+                padding-left: 20px;
+            }
+
+            .content h1 {
+                font-size: 30px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 15px;
+            }
+        } 
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 UPDATED LANDING -->
+<div class="landing" id="landing">
+    <div class="content">
+        <h1>
+            ZHQ Garments<br>
+            Management System
+        </h1>
+        <p>Smart solution for garment factory management</p>
+        <button class="btn" onclick="openDashboard()">Get Started</button>
+    </div>
+</div>
+<script>
+    function openDashboard() {
+        window.location.href = "dashboard.html"
+    }
+</script>
+
+</body>
+</html>

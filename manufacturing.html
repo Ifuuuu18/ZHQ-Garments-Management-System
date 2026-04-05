@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manufacturing Process</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f7fb;
+        }
+
+        h2 {
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 2px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .cut { background: orange; }
+        .stitch { background: blue; color: white; }
+        .finish { background: green; color: white; }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Manufacturing Process</h2>
+
+<div class="container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Lot</th>
+            <th>Design</th>
+            <th>Size</th>
+            <th>Shirts</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="tableData"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+// 🔥 Expense se data lena
+let lots = JSON.parse(localStorage.getItem("lots")) || [];
+
+displayData();
+
+function displayData() {
+
+    let table = document.getElementById("tableData");
+    table.innerHTML = "";
+
+    lots.forEach((item, index) => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${item.lot}</td>
+            <td>${item.design || "-"}</td>
+            <td>${item.size || "-"}</td>
+            <td>${item.shirts}</td>
+            <td>${item.status || "Pending"}</td>
+
+            <td>
+                <button class="cut" onclick="updateStatus(${index}, 'Cutting')">Cutting</button>
+                <button class="stitch" onclick="updateStatus(${index}, 'Stitching')">Stitching</button>
+                <button class="finish" onclick="updateStatus(${index}, 'Completed')">Finishing</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+// 🔥 STATUS UPDATE
+function updateStatus(index, newStatus) {
+
+    lots[index].status = newStatus;
+
+    // 🔥 COMPLETED → STOCK
+    if (newStatus === "Completed") {
+
+        let stockData = JSON.parse(localStorage.getItem("stockData")) || [];
+
+        stockData.push(lots[index]);
+
+        localStorage.setItem("stockData", JSON.stringify(stockData));
+    }
+
+    localStorage.setItem("lots", JSON.stringify(lots));
+
+    displayData();
+}
+
+</script>
+
+</body>
+</html>
